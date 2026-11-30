@@ -1,0 +1,4 @@
+# Keep Linux line endings: Windows Git would otherwise convert to CRLF and break the .sh script.
+*.sh text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
