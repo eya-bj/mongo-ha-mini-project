@@ -1,0 +1,14 @@
+# Use after infra/docker-compose.yml. Build paths are relative to infra/.
+services:
+  dashboard:
+    build: ../dashboard
+    environment:
+      MONGO_URI: "mongodb://mongo1:27017,mongo2:27017,mongo3:27017/?replicaSet=rs0"
+      DB_NAME: companies_db
+    ports:
+      - "127.0.0.1:8501:8501"
+    networks:
+      - mongo-cluster-net
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
